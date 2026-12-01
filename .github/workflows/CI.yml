@@ -75,7 +75,9 @@ jobs:
             version: "1.7"
           - os: ubuntu-latest
             version: "1.8"
-          - os: ubuntu-latest
+          # Julia 1.9.4 fails to start on ubuntu-26.04: its glibc refuses
+          # the executable stack that 1.9.4's `libopenlibm.so` requests.
+          - os: ubuntu-24.04
             version: "1.9"
 
     steps:
